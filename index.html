@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix - Watch Movies & TV Shows</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #141414;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+.logo {
+    color: #e50914;
+    font-size: 38px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #e50914;
+}
+
+.signin {
+    background: #e50914;
+    padding: 9px 18px;
+    border-radius: 4px;
+}
+
+.hero {
+    height: 90vh;
+    background:
+    linear-gradient(to right, #000 5%, transparent 90%),
+    linear-gradient(to top, #141414, transparent 55%),
+    url('https://image.tmdb.org/t/p/original/9l1eZiJHmhr5jIlthMdJN5WYoff.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+}
+
+.hero-content {
+    max-width: 550px;
+    margin-top: 80px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.buttons button {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 4px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.play {
+    background: white;
+    color: black;
+}
+
+.info {
+    background: rgba(109,109,110,0.7);
+    color: white;
+}
+
+.section {
+    padding: 20px 5%;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.movie-row {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+}
+
+.movie-row::-webkit-scrollbar {
+    height: 6px;
+}
+
+.movie-row::-webkit-scrollbar-thumb {
+    background: #555;
+}
+
+.movie {
+    min-width: 190px;
+    height: 270px;
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 0.3s;
+    cursor: pointer;
+}
+
+.movie:hover {
+    transform: scale(1.08);
+}
+
+.movie img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+footer {
+    padding: 50px 5%;
+    color: #888;
+    text-align: center;
+}
+
+@media(max-width: 700px) {
+    nav a:not(.signin) {
+        display: none;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    .hero {
+        height: 75vh;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .movie {
+        min-width: 140px;
+        height: 210px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NETFLIX</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#series">TV Shows</a>
+        <a href="#movies">Movies</a>
+        <a href="#trending">Trending</a>
+        <a href="#" class="signin">Sign In</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Unlimited Movies, TV Shows and More.</h1>
+
+        <p>
+            Watch anywhere. Enjoy unlimited entertainment
+            with your favourite movies and TV shows.
+        </p>
+
+        <div class="buttons">
+            <button class="play" onclick="alert('Enjoy watching!')">
+                ▶ Play
+            </button>
+
+            <button class="info" onclick="showInfo()">
+                ℹ More Info
+            </button>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="trending">
+    <h2>🔥 Trending Now</h2>
+    <div class="movie-row" id="trendingMovies"></div>
+</section>
+
+<section class="section" id="series">
+    <h2>Popular TV Shows</h2>
+    <div class="movie-row" id="tvShows"></div>
+</section>
+
+<section class="section" id="movies">
+    <h2>Popular Movies</h2>
+    <div class="movie-row" id="popularMovies"></div>
+</section>
+
+<footer>
+    <p>Netflix-inspired demo landing page</p>
+    <p>Created using HTML, CSS and JavaScript</p>
+</footer>
+
+<script>
+const movies = [
+    "8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+    "q719jXXEzOoYaps6babgKnONONX.jpg",
+    "1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
+    "d5NXSklXo0qyIYkgV94XAgMIckC.jpg",
+    "hUzeosd33nzE5MCNsZxCGEKTXaQ.jpg",
+    "or06FN3Dka5tukK1e9sl16pB3iy.jpg",
+    "7WUHnWGx5OO145IRxPDUkQSh4C7.jpg",
+    "8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg"
+];
+
+const base = "https://image.tmdb.org/t/p/w500/";
+
+function loadMovies(elementId) {
+    const container = document.getElementById(elementId);
+
+    movies.forEach(movie => {
+        const card = document.createElement("div");
+        card.className = "movie";
+
+        const img = document.createElement("img");
+        img.src = base + movie;
+        img.alt = "Movie poster";
+        img.loading = "lazy";
+
+        card.appendChild(img);
+        card.onclick = () => alert("Movie selected!");
+
+        container.appendChild(card);
+    });
+}
+
+loadMovies("trendingMovies");
+loadMovies("tvShows");
+loadMovies("popularMovies");
+
+function showInfo() {
+    alert("Discover your favourite movies and TV shows!");
+}
+</script>
+
+</body>
+</html>
